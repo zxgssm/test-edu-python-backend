@@ -241,7 +241,13 @@ class Repository:
     def get_institution_target(self, institution_id: int) -> float:
         with self.connect() as conn:
             row = conn.execute(
-                "SELECT monthly_target FROM institutions WHERE id = ?",
+                """
+                SELECT COALESCE(SUM(target), 0) AS monthly_target
+                FROM users
+                WHERE institution_id = ?
+                    AND role = 'staff'
+                    AND status = 'active'
+                """,
                 (institution_id,),
             ).fetchone()
             return float(row["monthly_target"]) if row else 0

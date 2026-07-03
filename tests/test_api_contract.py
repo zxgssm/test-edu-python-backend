@@ -128,6 +128,7 @@ def test_dashboard_endpoints_return_frontend_fields():
     assert {"todayAmount", "monthAmount", "monthTarget", "monthProgress"} <= set(
         boss_dashboard["data"].keys()
     )
+    assert boss_dashboard["data"]["monthTarget"] == 10000
 
     ranking = client.get(
         "/boss/ranking",
